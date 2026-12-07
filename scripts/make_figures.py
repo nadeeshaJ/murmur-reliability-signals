@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]; R = ROOT / "results"; F = ROOT / "figures"; F.mkdir(exist_ok=True)
-plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 7.5, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "axes.edgecolor": "#444",
                      "axes.labelcolor": "#222", "xtick.color": "#444", "ytick.color": "#444"})
 COL = {"M": "#257de0", "D": "#f47230", "Q": "#00b894", "A": "#f2a600", "R": "#8a8a8a"}

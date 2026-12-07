@@ -1,7 +1,5 @@
 # Label-free warning signals for unreliable AI decisions in paediatric heart murmur screening
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24950528.svg)](https://doi.org/10.5281/zenodo.24950528)
-
 Code, frozen analysis plan and results for the study *"Model Uncertainty or Recording Quality? Label-Free Warning Signals for Unreliable AI Decisions in Paediatric Heart Murmur Screening"* (D. N. Jayasuriya, S. Azizi Sazi, M. Ghahremanzamaneh; Dublin Business School).
 
 The study asks: at a fixed review budget, which label-free signal best identifies the screening system's wrong decisions, so they can be sent for re-recording or human review?
@@ -33,6 +31,11 @@ Full tables are in `results/`, figures in `figures/`, and the numbers used in th
   2. conservative inference found in the null simulation;
   3. path changes made for this public release, which reproduce every result byte for byte.
 - Check the hashes with `python scripts/verify_freeze.py`.
+- Post hoc analyses (labelled as such in the paper) are in `posthoc/`:
+  - `null_check.py`, which verifies the null simulation (deviation 4);
+  - `logit_seed_sd.py`, which tests seed disagreement on the logit scale and the score's closeness to 0.5 (deviation 5).
+
+  Seed disagreement measured on the logit scale performed at random level. Its pre-specified probability-scale advantage reflects where the score lies, not disagreement.
 
 ## Setup
 1. Python ≥ 3.10, then `pip install -r requirements.txt`.
