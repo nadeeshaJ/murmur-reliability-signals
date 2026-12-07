@@ -1,5 +1,7 @@
 # Label-free warning signals for unreliable AI decisions in paediatric heart murmur screening
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24950528.svg)](https://doi.org/10.5281/zenodo.24950528)
+
 Code, frozen analysis plan and results for the study *"Model Uncertainty or Recording Quality? Label-Free Warning Signals for Unreliable AI Decisions in Paediatric Heart Murmur Screening"* (D. N. Jayasuriya, S. Azizi Sazi, M. Ghahremanzamaneh; Dublin Business School).
 
 The study asks: at a fixed review budget, which label-free signal best identifies the screening system's wrong decisions, so they can be sent for re-recording or human review?

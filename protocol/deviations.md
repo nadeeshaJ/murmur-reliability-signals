@@ -2,4 +2,8 @@
 
 1. **Pre-freeze check 2 tolerance (7 Dec 2026, logged before results were interpreted).** The plan required regenerated corrupted audio to reproduce the stored effective SNR within 1e-6 dB. 13 of 14 conditions agreed within 1.1e-8 dB. Clipping at the 99.9th percentile agreed within 2.2e-5 dB, which is floating-point precision at very high SNR values (the audio is identical). Reported in the paper as "within 3e-5 dB". No effect on any result.
 2. **Pre-freeze check 5 outcome.** The null simulation showed conservative inference (type I error 0.000, bootstrap non-coverage 0.000 in both scenarios). As pre-specified, the tests and intervals were not changed. This is reported in the paper.
-3. **Public release v1.0.0 (7 Dec 2026, after the analysis).** File locations were made configurable (`MURMUR_REFERRAL_DIR`; packed inputs read from `data/`) so the code runs outside the original workspace. No analysis logic changed. The released code has hash `code_sha256_release` in `FREEZE.json`. The exact frozen code is kept unchanged in `protocol/frozen_code/` and reproduces `code_sha256`. Re-running the released code reproduced every result table byte for byte.
+4. **Post hoc verification of the null simulation (7 Dec 2026, after the results).** Not part of the frozen analysis; it changes no result. `posthoc/null_check.py`:
+   - (a) an independently coded Monte Carlo sign-flip test reproduced the frozen exact test's p-values (maximum difference 0.008, Monte Carlo error);
+   - (b) on 1,000 null datasets with independent (non-budgeted) selection, the frozen test rejected in 4.9% and the bootstrap failed to cover zero in 5.2%.
+
+   The conservativeness seen in check 5 therefore comes from the fixed set-aside budget, not the implementation. Also: Table I column headers shortened (layout only).

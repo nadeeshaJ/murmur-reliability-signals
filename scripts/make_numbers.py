@@ -89,13 +89,13 @@ rows = [("S0_clean", "Clean audio"), ("S2_white_20dB", "White noise 20 dB"), ("S
         ("S1_mix25", "Mixed, 25\\% corrupted"), ("S1_mix50", "Mixed, 50\\% (primary)"), ("S1_mix75", "Mixed, 75\\% corrupted")]
 t = ["\\begin{table}[t]", "\\caption{Errors set aside at a 20\\% review budget, by recording condition}", "\\label{tab:cond}",
      "\\centering\\footnotesize\\setlength{\\tabcolsep}{3.2pt}", "\\begin{tabular}{lrrrrrrr}", "\\toprule",
-     " & & \\multicolumn{3}{c}{All errors (\\%)} & \\multicolumn{3}{c}{Missed murmurs (\\%)}\\\\",
+     " & & \\multicolumn{3}{c}{All errors} & \\multicolumn{3}{c}{Missed}\\\\",
      "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}", "Condition & Err. & D & M & Q & D & M & Q\\\\", "\\midrule"]
 for s, name in rows:
     vals = [f"{lv(s, .2, 'M', 'all', 'errors_per100'):.1f}"] + [pct(lv(s, .2, sg, "all")) for sg in "DMQ"] + [pct(lv(s, .2, sg, "fn")) for sg in "DMQ"]
     if s == "S1_mix25": t.append("\\midrule")
     t.append(f"{name} & " + " & ".join(vals) + "\\\\")
-t += ["\\bottomrule", "\\end{tabular}", "\\par\\vspace{2pt}\\parbox{\\columnwidth}{\\scriptsize Err.: system errors per 100 encounters. Other columns: share of those errors among the 20\\% of encounters set aside by each signal (random selection: 20\\%). D, seed disagreement; M, margin; Q, recording quality. Means over 25 replicates (and 20 assignment draws for mixed streams).}",
+t += ["\\bottomrule", "\\end{tabular}", "\\par\\vspace{2pt}\\parbox{\\columnwidth}{\\scriptsize Err.: system errors per 100 encounters. All errors / Missed: share (\\%) of all errors / of missed murmurs among the 20\\% of encounters set aside by each signal (random selection: 20\\%). D, seed disagreement; M, margin; Q, recording quality. Means over 25 replicates (and 20 assignment draws for mixed streams).}",
       "\\end{table}"]
 (OUT / "table1.tex").write_text("\n".join(t) + "\n")
 print(len(m), "numbers"); print(json.dumps({k: m[k] for k in list(m)[:12]}))
