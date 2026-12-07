@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Label-free warning signals for unreliable AI decisions in paediatric heart murmur screening (code, frozen plan and results)"
+type: software
+authors:
+  - family-names: Jayasuriya
+    given-names: "D. Nadeesha"
+    orcid: "https://orcid.org/0009-0008-8337-4994"
+    affiliation: "Dublin Business School"
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+keywords:
+  - heart murmur
+  - phonocardiogram
+  - CirCor DigiScope
+  - selective prediction
+  - uncertainty
+  - signal quality
+  - screening
+references:
+  - type: software
+    title: "Stronger, not different: AI second opinions in paediatric heart murmur screening (code, protocol and results)"
+    authors:
+      - family-names: Jayasuriya
+        given-names: "D. Nadeesha"
+    doi: 10.5281/zenodo.24223559
+  - type: dataset
+    title: "CirCor DigiScope Phonocardiogram Dataset (version 1.0.3)"
+    authors:
+      - family-names: Oliveira
+        given-names: Jorge
+    publisher:
+      name: PhysioNet
+    doi: 10.13026/tshs-mw03

@@ -1,0 +1,13 @@
+signal,part,errors,caught,fn_caught,fn_errors
+M,clean_part,54.15,24.61,3.622,8.978
+M,corrupted_part,118.57,41.468,3.77,9.64
+D,clean_part,54.15,23.746,0.792,8.978
+D,corrupted_part,118.57,65.826,0.97,9.64
+Q,clean_part,54.15,9.322,0.93,8.978
+Q,corrupted_part,118.57,28.58,1.464,9.64
+A,clean_part,54.15,15.844,1.554,8.978
+A,corrupted_part,118.57,53.366,1.656,9.64
+DQ,clean_part,54.15,19.328,1.06,8.978
+DQ,corrupted_part,118.57,57.3,1.362,9.64
+Qmean,clean_part,54.15,7.832,1.334,8.978
+Qmean,corrupted_part,118.57,31.96,1.598,9.64

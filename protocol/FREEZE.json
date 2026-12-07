@@ -1,0 +1,23 @@
+{
+  "plan_file": "protocol/analysis_plan.md",
+  "plan_sha256": "74ca50313cc5f91bfef1f721a45090cf5e5b5c09e430cedf0b32f264932feaaa",
+  "plan_frozen_utc": "2026-12-07T14:06:05Z",
+  "note": "Frozen before any outer-test label was joined. Code hash added before the label join.",
+  "code_sha256": "a77678cc680f27aaf70040ac5b8c012151b40606180bfd848ba596cc2d56d21f",
+  "code_frozen_utc": "2026-12-07T14:18:13Z",
+  "code_files": [
+    "src/reliability.py",
+    "scripts/run_analysis.py",
+    "scripts/null_sim.py",
+    "scripts/q_compute.py"
+  ],
+  "prefreeze_checks": {
+    "1_oof_sensitivity_min": 0.9,
+    "2_snr_reproduction_max_abs_diff_db": "<1e-9",
+    "3_Q_computed": "2770 x 15 CirCor, 1259 ZCHSound, 0 failures",
+    "4_dry_run_sim_labels": "ok",
+    "5_null_sim": "1000 datasets x 2 scenarios: type I 0.000/0.000, bootstrap non-coverage 0.000/0.000 (conservative)"
+  },
+  "code_sha256_release": "b886db702790c7166f1692f9b4a32eb04ce2fca244764ce6e9e4c07fd18c2458",
+  "release_note": "v1.0.0 public release: file paths made configurable (deviation 3). Exact frozen code is kept in protocol/frozen_code/ and matches code_sha256."
+}

@@ -1,0 +1,29 @@
+\begin{table}[t]
+\caption{Errors set aside at a 20\% review budget, by recording condition}
+\label{tab:cond}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{All errors (\%)} & \multicolumn{3}{c}{Missed murmurs (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Condition & Err. & D & M & Q & D & M & Q\\
+\midrule
+Clean audio & 13.6 & 59 & 49 & 18 & 20 & 47 & 12\\
+White noise 20 dB & 12.7 & 60 & 51 & 17 & 22 & 43 & 14\\
+White noise 10 dB & 27.4 & 43 & 33 & 22 & 8 & 34 & 17\\
+White noise 0 dB & 69.3 & 20 & 21 & 22 & 6 & 42 & 10\\
+Pink noise 10 dB & 22.0 & 48 & 39 & 20 & 12 & 36 & 15\\
+Pink noise 0 dB & 64.4 & 22 & 20 & 22 & 3 & 37 & 17\\
+Bursts 5/10 s & 15.1 & 56 & 47 & 17 & 20 & 47 & 17\\
+Clipping 1\% & 13.7 & 59 & 48 & 20 & 20 & 45 & 18\\
+Dropout 5\% & 25.0 & 42 & 33 & 21 & 10 & 36 & 18\\
+Dropout 10\% & 41.3 & 30 & 24 & 21 & 5 & 38 & 11\\
+Dropout 20\% & 64.8 & 21 & 23 & 21 & 5 & 54 & 14\\
+\midrule
+Mixed, 25\% corrupted & 17.6 & 56 & 43 & 21 & 14 & 45 & 12\\
+Mixed, 50\% (primary) & 21.5 & 52 & 38 & 22 & 9 & 40 & 13\\
+Mixed, 75\% corrupted & 25.1 & 48 & 35 & 24 & 7 & 38 & 14\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{\columnwidth}{\scriptsize Err.: system errors per 100 encounters. Other columns: share of those errors among the 20\% of encounters set aside by each signal (random selection: 20\%). D, seed disagreement; M, margin; Q, recording quality. Means over 25 replicates (and 20 assignment draws for mixed streams).}
+\end{table}

@@ -1,0 +1,3 @@
+scenario,type1,noncoverage,n
+strong_persistent,0.0,0.0,1000
+weak_persistent,0.0,0.0,1000
