@@ -7,3 +7,8 @@
    - (b) on 1,000 null datasets with independent (non-budgeted) selection, the frozen test rejected in 4.9% and the bootstrap failed to cover zero in 5.2%.
 
    The conservativeness seen in check 5 therefore comes from the fixed set-aside budget, not the implementation. Also: Table I column headers shortened (layout only).
+5. **Post hoc analyses of what seed disagreement measures (7 Dec 2026, after the results, prompted by an external review).** Not in the frozen plan; no pre-specified result changes. `posthoc/logit_seed_sd.py`:
+   - seed disagreement computed on the logit scale set aside 20% of errors and 20% of missed murmurs in the primary stream, which is random level;
+   - the ensemble score's closeness to 0.5, p(1-p), with no disagreement information, set aside 57% of errors, 63% of false alarms and 3% of missed murmurs.
+
+   Interpretation: the pre-specified probability-scale seed disagreement works mainly through score location. These analyses are reported in the paper as post hoc.

@@ -15,15 +15,16 @@ MK = {"M": "o", "D": "s", "Q": "^", "A": "D", "R": None}
 
 # Fig. 1: risk-coverage in the mixed stream
 rc = pd.read_csv(R / "S1_risk_coverage.csv")
-fig, ax = plt.subplots(figsize=(3.45, 2.25))
+fig, ax = plt.subplots(figsize=(3.45, 2.75))
 for sg in ["R", "Q", "A", "M", "D"]:
     d = rc[rc.signal == sg].sort_values("coverage")
     ax.plot(100 * d.coverage, 100 * d.error_rate_retained, color=COL[sg], lw=2 if sg != "R" else 1.2,
             ls="--" if sg == "R" else "-", marker=MK[sg], ms=3.5, mec="white", mew=0.6, zorder=3 if sg == "D" else 2)
 h, l = ax.get_legend_handles_labels()
-ax.axvline(80, color="#bbb", lw=0.6, ls=":"); ax.text(79.5, 21.9, "20% set aside", fontsize=6, color="#555", ha="right")
-ax.legend([ax.lines[i] for i in [4, 3, 2, 1, 0]], [NAME[s] for s in ["D", "M", "A", "Q", "R"]], loc="lower right",
-          fontsize=6, frameon=False, handlelength=2.2, borderaxespad=0.2)
+ax.axvline(80, color="#bbb", lw=0.6, ls=":"); ax.text(80.8, 4.6, "20% set aside", fontsize=6, color="#555", ha="left", va="bottom")
+ax.legend([ax.lines[i] for i in [4, 3, 2, 1, 0]], [NAME[s] for s in ["D", "M", "A", "Q", "R"]], loc="upper center",
+          bbox_to_anchor=(0.45, -0.24), ncol=2, fontsize=6, frameon=False, handlelength=2.2, columnspacing=1.2)
+ax.set_ylim(4, 22.6)
 ax.set_xlim(49, 101); ax.set_xticks([50, 60, 70, 80, 90, 100])
 ax.set_xlabel("Encounters decided by the system (%)"); ax.set_ylabel("Errors among decided (%)")
 ax.grid(axis="y", color="#e6e6e6", lw=0.5); ax.set_axisbelow(True)

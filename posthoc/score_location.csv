@@ -1,0 +1,7 @@
+stream,signal,kind,share
+S1_mix50,p(1-p) of ensemble score,all,0.5696155627605372
+S1_mix50,p(1-p) of ensemble score,fn,0.031797185519389835
+S1_mix50,p(1-p) of ensemble score,fp,0.6345926723858223
+S0_clean,p(1-p) of ensemble score,all,0.6901874310915104
+S0_clean,p(1-p) of ensemble score,fn,0.19347826086956524
+S0_clean,p(1-p) of ensemble score,fp,0.7912428129146396

@@ -59,6 +59,7 @@ qm = summ["Q_median_by_condition"]
 for c in ["identity", "white_10dB", "white_0dB", "dropout_20pct", "clip_p99"]:
     m["qmed" + c.replace("_", "").replace(".", "")] = f2(qm[c])
 m["oofsensmin"] = f"{th.oof_sensitivity.min():.3f}"
+m["thrmed"] = f"{th.threshold.median():.2f}"
 m["nulltype"] = f"{nul.type1.max():.3f}"; m["nullcov"] = f"{nul.noncoverage.max():.3f}"
 # clean-stream sensitivity/specificity of the monitored system
 prev = 174 / 802
@@ -73,10 +74,28 @@ m["sevshlo"], m["sevshhi"] = pct(min(sh)), pct(max(sh))
 fnm = [lv(s, .2, "M", "fn") for s in sev]
 m["sevfnMlo"], m["sevfnMhi"] = pct(min(fnm)), pct(max(fnm))
 
+ph = ROOT / "posthoc/logit_seed_sd.csv"
+if ph.exists():
+    lg = pd.read_csv(ph); sl = pd.read_csv(ROOT / "posthoc/score_location.csv")
+    g = lambda st_, ver, kind: lg[(lg.stream == st_) & (lg.D_version.str.startswith(ver)) & (lg.kind == kind)].iloc[0]
+    for kind in ["all", "fn", "fp"]:
+        m[f"phlogit{kind}"] = pct(g("S1_mix50", "D_logit", kind).share_D)
+        m[f"phloc{kind}"] = pct(sl[(sl.stream == "S1_mix50") & (sl.kind == kind)].share.iloc[0])
+    m["phlogitcleanall"] = pct(g("S0_clean", "D_logit", "all").share_D)
+    m["phloccleanall"] = pct(sl[(sl.stream == "S0_clean") & (sl.kind == "all")].share.iloc[0])
+nc = ROOT / "posthoc/null_check_summary.csv"
+if nc.exists():
+    ncs = pd.read_csv(nc).set_index("design")
+    m["phnulltype"] = f"{100*ncs.loc['independent','type1']:.1f}"; m["phnullcov"] = f"{100*ncs.loc['independent','noncoverage']:.1f}"
+    m["phmcdiff"] = f"{ncs['max_abs_diff_exact_vs_mc'].max():.3f}"
+
 def mac(k):  # LaTeX macro names: letters only
     t = k.replace("0", "zero").replace("1", "one").replace("2", "two").replace("5", "five").replace("9", "nine")
     return "\\N" + "".join(ch for ch in t if ch.isalpha())
-lines = [f"\\newcommand{{{mac(k)}}}{{{v}}}" for k, v in m.items()]
+import re as _re
+def tex_sign(v):  # typographic minus/plus for signed numbers
+    return _re.sub(r"(?<![\w$])([+-])(\d+(?:\.\d+)?)", lambda g: "$" + ("-" if g.group(1) == "-" else "+") + g.group(2) + "$", v)
+lines = [f"\\newcommand{{{mac(k)}}}{{{tex_sign(v)}}}" for k, v in m.items()]
 names = [mac(k) for k in m]; assert len(set(names)) == len(names), "macro clash"
 (OUT / "numbers.tex").write_text("\n".join(lines) + "\n")
 json.dump(m, open(OUT / "numbers.json", "w"), indent=1)

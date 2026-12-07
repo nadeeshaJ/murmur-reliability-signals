@@ -132,6 +132,7 @@
  "qmeddropout20pct": "0.13",
  "qmedclipp99": "0.22",
  "oofsensmin": "0.900",
+ "thrmed": "0.14",
  "nulltype": "0.000",
  "nullcov": "0.000",
  "cleansens": "0.89",
@@ -141,5 +142,16 @@
  "sevshlo": "14",
  "sevshhi": "23",
  "sevfnMlo": "37",
- "sevfnMhi": "54"
+ "sevfnMhi": "54",
+ "phlogitall": "20",
+ "phlocall": "57",
+ "phlogitfn": "20",
+ "phlocfn": "3",
+ "phlogitfp": "20",
+ "phlocfp": "63",
+ "phlogitcleanall": "21",
+ "phloccleanall": "69",
+ "phnulltype": "4.9",
+ "phnullcov": "5.2",
+ "phmcdiff": "0.008"
 }
